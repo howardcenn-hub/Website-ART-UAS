@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ART Harian – Sewa Asisten Rumah Tangga</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════
+     NAVBAR
+═══════════════════════════════════════════════ -->
+<header id="navbar">
+    <div class="nav-brand">
+        <div class="nav-logo">🏠</div>
+        <span class="brand-name">ART <span class="brand-accent">Harian</span></span>
+    </div>
+
+    <nav class="nav-links">
+        <a href="#home">Beranda</a>
+        <a href="#layanan">Layanan</a>
+        <a href="#daftar-art">Cari ART</a>
+        <a href="#riwayat-pesanan">Log Pesanan</a>
+    </nav>
+
+    <!-- Status user — diisi oleh JS (cekStatusLogin) -->
+    <span id="userStatusNav" class="nav-user-slot">
+        <button onclick="bukaModalAuth()" class="btn-outline">Masuk / Daftar</button>
+    </span>
+
+    <button class="hamburger" id="hamburger" onclick="toggleNav()" aria-label="Buka menu">☰</button>
+</header>
+
+<!-- Mobile Nav -->
+<div class="mobile-nav" id="mobileNav">
+    <a href="#home"             onclick="toggleNav()">Beranda</a>
+    <a href="#layanan"          onclick="toggleNav()">Layanan</a>
+    <a href="#daftar-art"       onclick="toggleNav()">Cari ART</a>
+    <a href="#riwayat-pesanan"  onclick="toggleNav()">Log Pesanan</a>
+    <span id="userStatusNavMobile"></span>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     PANEL LOGIN (inline, slide-down, bukan modal)
+     — ID & input tetap sama agar script.js bekerja
+═══════════════════════════════════════════════ -->
+<div id="modalAuth" class="auth-panel" aria-hidden="true">
+    <div class="auth-panel-inner">
+        <div class="auth-panel-left">
+            <div class="auth-panel-brand">
+                <div class="auth-brand-icon">🏠</div>
+                <div>
+                    <div class="auth-brand-title">ART Harian</div>
+                    <div class="auth-brand-sub">Platform sewa ART terpercaya di Medan</div>
+                </div>
+            </div>
+            <ul class="auth-benefit-list">
+                <li>✅ Pesan ART dalam hitungan menit</li>
+                <li>✅ Pembayaran fleksibel (QRIS, Transfer, Tunai)</li>
+                <li>✅ Pantau status pesanan secara real-time</li>
+            </ul>
+        </div>
+        <div class="auth-panel-right">
+            <div class="auth-form-header">
+                <h3>Masuk / Registrasi</h3>
+                <p>Masukkan nomor HP Anda. Belum terdaftar? Isi nama untuk membuat akun baru.</p>
+            </div>
+            <div class="auth-form-body">
+                <label class="form-label" for="inputNoHp">Nomor HP</label>
+                <input type="tel" id="inputNoHp" placeholder="cth: 08123456789" autocomplete="tel">
+
+                <label class="form-label" for="inputNamaUser">
+                    Nama Lengkap <span class="label-hint">(wajib jika pengguna baru)</span>
+                </label>
+                <input type="text" id="inputNamaUser" placeholder="Nama Lengkap Anda" autocomplete="name">
+
+                <div class="auth-form-actions">
+                    <button onclick="prosesLogin()" class="btn-submit">Lanjutkan →</button>
+                    <button onclick="tutupModal('modalAuth')" class="btn-cancel">Batal</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div id="authOverlay" class="auth-overlay" onclick="tutupModal('modalAuth')"></div>
+
+<!-- ═══════════════════════════════════════════════
+     HERO
+═══════════════════════════════════════════════ -->
+<section id="home" class="hero">
+    <div class="hero-bg-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+    <div class="hero-content">
+        <div class="hero-badge">✨ Tersedia di Kota Medan</div>
+        <h1>Rumah Bersih,<br><span class="gradient-text">Hidup Lebih Tenang</span></h1>
+        <p>Temukan asisten rumah tangga profesional dan terpercaya. Pesan dalam hitungan menit, beres dalam satu hari.</p>
+        <div class="hero-cta">
+            <a href="#daftar-art" class="btn-primary">Cari ART Sekarang →</a>
+            <a href="#layanan"    class="btn-ghost">Lihat Layanan</a>
+        </div>
+        <div class="hero-stats">
+            <div class="stat"><strong>500+</strong><span>Pesanan Selesai</span></div>
+            <div class="stat-divider"></div>
+            <div class="stat"><strong>50+</strong><span>ART Terlatih</span></div>
+            <div class="stat-divider"></div>
+            <div class="stat"><strong>4.9★</strong><span>Rating Rata-rata</span></div>
+        </div>
+    </div>
+    <div class="hero-illustration">
+        <div class="hero-card-float card-float-1"><span>✅</span> Pesanan Dikonfirmasi</div>
+        <div class="hero-card-float card-float-2"><span>⭐</span> Rating 4.9</div>
+        <div class="hero-emoji-grid">
+            <div class="emoji-tile">🧹</div>
+            <div class="emoji-tile">👕</div>
+            <div class="emoji-tile">🍳</div>
+            <div class="emoji-tile">🏠</div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     LAYANAN
+═══════════════════════════════════════════════ -->
+<section id="layanan" class="layanan-section">
+    <div class="section-label">Apa yang Kami Tawarkan</div>
+    <h2 class="section-title">Layanan Unggulan</h2>
+    <p class="section-desc">Semua kebutuhan rumah tangga Anda kami tangani dengan profesional.</p>
+    <div class="layanan-container">
+        <div class="layanan-card">
+            <div class="layanan-icon">🧹</div>
+            <h3>Bersih-bersih</h3>
+            <p>Menyapu, mengepel, dan merapikan seluruh ruangan hingga bersih sempurna.</p>
+            <div class="layanan-tag">Mulai Rp75.000</div>
+        </div>
+        <div class="layanan-card">
+            <div class="layanan-icon">👕</div>
+            <h3>Cuci &amp; Setrika</h3>
+            <p>Mencuci dan menyetrika pakaian harian hingga rapi dan wangi.</p>
+            <div class="layanan-tag">Mulai Rp80.000</div>
+        </div>
+        <div class="layanan-card featured-card">
+            <div class="featured-ribbon">Populer</div>
+            <div class="layanan-icon">🍳</div>
+            <h3>Memasak</h3>
+            <p>Menyiapkan masakan rumahan lezat sesuai selera keluarga Anda.</p>
+            <div class="layanan-tag">Mulai Rp85.000</div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     DAFTAR ART + FILTER
+═══════════════════════════════════════════════ -->
+<section id="daftar-art" class="daftar-section">
+    <div class="section-label">Siap Membantu Anda</div>
+    <h2 class="section-title">Daftar ART Tersedia</h2>
+    <p class="section-desc">Temukan asisten yang cocok berdasarkan lokasi dan kebutuhan Anda.</p>
+
+    <div class="filter-box">
+        <div class="filter-input-wrap">
+            <span class="filter-icon">🔍</span>
+            <input type="text" id="cariNama" placeholder="Cari nama ART...">
+        </div>
+        <select id="pilihLayanan">
+            <option value="Semua">Semua Layanan</option>
+            <option value="Bersih-bersih">🧹 Bersih-bersih</option>
+            <option value="Cuci dan Setrika">👕 Cuci dan Setrika</option>
+            <option value="Memasak">🍳 Memasak</option>
+        </select>
+        <select id="pilihLokasi">
+            <option value="Semua">📍 Semua Kecamatan</option>
+            <option value="Medan Baru">Medan Baru</option>
+            <option value="Medan Petisah">Medan Petisah</option>
+            <option value="Medan Johor">Medan Johor</option>
+            <option value="Medan Sunggal">Medan Sunggal</option>
+        </select>
+        <button onclick="cekLokasiTerdekat()" class="btn-lokasi">📍 Lokasi Terdekat</button>
+    </div>
+    <p id="infoLokasi" class="info-text"></p>
+
+    <!-- Kartu ART (diisi JS) -->
+    <div id="daftarART" class="art-container"></div>
+
+    <!-- ─────────────────────────────────────────
+         PANEL PEMESANAN (inline, bukan modal)
+         ID input tetap sama agar script.js bekerja
+    ───────────────────────────────────────── -->
+    <div id="modalPesan" class="order-panel" aria-hidden="true">
+        <div class="order-panel-inner">
+
+            <!-- Kiri: ringkasan ART terpilih -->
+            <div class="order-summary">
+                <div class="order-summary-label">ART Terpilih</div>
+                <!-- diisi oleh bukaFormPesan() -->
+                <div id="detailPesanART" class="detail-box"></div>
+                <button onclick="tutupModal('modalPesan')" class="btn-cancel-order">
+                    ← Pilih ART Lain
+                </button>
+            </div>
+
+            <!-- Kanan: form -->
+            <div class="order-form">
+                <h3 class="order-form-title">Detail Pemesanan</h3>
+
+                <label class="form-label" for="inputTanggal">Tanggal Layanan</label>
+                <input type="date" id="inputTanggal">
+
+                <label class="form-label" for="inputAlamat">Alamat Lengkap</label>
+                <input type="text"  id="inputAlamat" placeholder="Masukkan alamat lengkap Anda...">
+
+                <label class="form-label" for="inputMetodeBayar">Metode Pembayaran</label>
+                <select id="inputMetodeBayar">
+                    <option value="QRIS">💳 QRIS (Otomatis Lunas)</option>
+                    <option value="Transfer Bank (BCA/Mandiri)">🏦 Transfer Bank (BCA / Mandiri)</option>
+                    <option value="Tunai (Bayar di Tempat)">💵 Tunai (Bayar di Tempat)</option>
+                </select>
+
+                <button onclick="prosesBayar()" class="btn-submit btn-pay">
+                    🔒 Konfirmasi &amp; Bayar Sekarang
+                </button>
+            </div>
+        </div>
+    </div>
+
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     LOG PEMESANAN
+═══════════════════════════════════════════════ -->
+<section id="riwayat-pesanan" class="riwayat-section">
+    <div class="section-label">Pantau Pesanan Anda</div>
+    <h2 class="section-title">Log &amp; Status Pemesanan</h2>
+    <div id="containerRiwayat" class="riwayat-container">
+        <div class="empty-state">
+            <div class="empty-icon">📋</div>
+            <p>Belum ada pesanan. Silakan pilih ART terlebih dahulu.</p>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     FOOTER
+═══════════════════════════════════════════════ -->
+<footer>
+    <div class="footer-inner">
+        <div class="footer-brand">
+            <div class="nav-logo">🏠</div>
+            <span class="brand-name">ART <span class="brand-accent">Harian</span></span>
+        </div>
+        <p class="footer-tagline">Solusi rumah bersih, cepat, dan terpercaya di Kota Medan.</p>
+        <div class="footer-links">
+            <a href="#home">Beranda</a>
+            <a href="#layanan">Layanan</a>
+            <a href="#daftar-art">Cari ART</a>
+        </div>
+        <p class="footer-copy">&copy; 2026 ART Harian. Semua Hak Dilindungi.</p>
+    </div>
+</footer>
+
+<script src="script.js"></script>
+<script src="chatbot.js"></script>
+
+<!-- Patch kecil: sesuaikan fungsi buka/tutup modal agar bekerja
+     dengan panel baru tanpa mengubah script.js sama sekali -->
+<script>
+// Override bukaModalAuth → tampilkan inline auth panel
+(function() {
+    const _orig_bukaModalAuth = window.bukaModalAuth;
+    window.bukaModalAuth = function() {
+        const panel   = document.getElementById("modalAuth");
+        const overlay = document.getElementById("authOverlay");
+        panel.classList.add("auth-panel-open");
+        panel.setAttribute("aria-hidden", "false");
+        overlay.classList.add("auth-overlay-show");
+        // Scroll ke atas agar panel terlihat
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        setTimeout(() => document.getElementById("inputNoHp")?.focus(), 350);
+    };
+
+    const _orig_tutupModal = window.tutupModal;
+    window.tutupModal = function(id) {
+        if (id === "modalAuth") {
+            const panel   = document.getElementById("modalAuth");
+            const overlay = document.getElementById("authOverlay");
+            panel.classList.remove("auth-panel-open");
+            panel.setAttribute("aria-hidden", "true");
+            overlay.classList.remove("auth-overlay-show");
+            return;
+        }
+        if (id === "modalPesan") {
+            const panel = document.getElementById("modalPesan");
+            // reset inline display yang di-set oleh script.js agar CSS transition aktif
+            panel.style.display = "";
+            panel.classList.remove("order-panel-open");
+            panel.setAttribute("aria-hidden", "true");
+            return;
+        }
+        // fallback untuk modal lain yang mungkin ada
+        const el = document.getElementById(id);
+        if (el) el.style.display = "none";
+    };
+
+    // Override bukaFormPesan → tampilkan inline order panel
+    const _orig_bukaFormPesan = window.bukaFormPesan;
+    // Kita wrap setelah script.js load
+    window.addEventListener("load", function() {
+        const origBuka = window.bukaFormPesan;
+        window.bukaFormPesan = function(idART) {
+            // Jalankan logika asli (isi detailPesanART, cek login)
+            origBuka(idART);
+            // Jika login check lolos, buka panel (script.js memanggil
+            // document.getElementById("modalPesan").style.display = "flex"
+            // — kita intercept dengan MutationObserver di bawah)
+        };
+    });
+})();
+
+// MutationObserver: saat script.js set display="flex" pada #modalPesan,
+// kita ganti dengan class-based approach
+(function() {
+    const observer = new MutationObserver(function(mutations) {
+        mutations.forEach(function(m) {
+            if (m.type === "attributes" && m.attributeName === "style") {
+                const panel = document.getElementById("modalPesan");
+                if (panel && panel.style.display === "flex") {
+                    // Reset inline style, pakai class saja
+                    panel.style.display = "";
+                    panel.classList.add("order-panel-open");
+                    panel.setAttribute("aria-hidden", "false");
+                    // Scroll ke panel
+                    setTimeout(() => {
+                        panel.scrollIntoView({ behavior: "smooth", block: "start" });
+                    }, 100);
+                }
+            }
+        });
+    });
+
+    document.addEventListener("DOMContentLoaded", function() {
+        const panel = document.getElementById("modalPesan");
+        if (panel) {
+            observer.observe(panel, { attributes: true, attributeFilter: ["style"] });
+        }
+    });
+})();
+</script>
+
+</body>
+</html>
